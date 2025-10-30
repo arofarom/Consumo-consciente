@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz de Consumo Consciente de Energia ⚡</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      padding: 20px;
+      margin: 0;
+    }
+    .quiz-container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .question {
+      margin: 18px 0 10px;
+      font-weight: bold;
+      color: #444;
+    }
+    .options label {
+      display: block;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 16px;
+      display: block;
+      width: 100%;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      color: #333;
+    }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>Quiz de Consumo Consciente de Energia ⚡</h1>
+    <div id="quiz"></div>
+    <button onclick="verResultado()">Ver Resultado</button>
+    <div id="resultado" class="result"></div>
+  </div>
+
+  <footer>
+    © 2025 - Quiz Educativo sobre Consumo de Energia
+  </footer>
+
+  <script>
+    const perguntas = [
+      {
+        texto: "1. O que você costuma fazer com os aparelhos eletrônicos quando não está usando?",
+        opcoes: [
+          { texto: "Deixo ligados", pontos: 0 },
+          { texto: "Coloco no modo de espera", pontos: 1 },
+          { texto: "Desligo da tomada", pontos: 2 }
+        ]
+      },
+      {
+        texto: "2. Como você costuma usar o chuveiro elétrico?",
+        opcoes: [
+          { texto: "Demoro bastante no banho", pontos: 0 },
+          { texto: "Banho rápido, mas com temperatura alta", pontos: 1 },
+          { texto: "Banho rápido e temperatura morna/fria", pontos: 2 }
+        ]
+      },
+      {
+        texto: "3. Como é a iluminação da sua casa?",
+        opcoes: [
+          { texto: "Uso lâmpadas incandescentes", pontos: 0 },
+          { texto: "Uso lâmpadas fluorescentes", pontos: 1 },
+          { texto: "Uso lâmpadas de LED e apago ao sair", pontos: 2 }
+        ]
+      },
+      {
+        texto: "4. O que você faz com o ar-condicionado ou ventilador quando sai do cômodo?",
+        opcoes: [
+          { texto: "Deixo ligado", pontos: 0 },
+          { texto: "Diminuo a potência", pontos: 1 },
+          { texto: "Desligo", pontos: 2 }
+        ]
+      },
+      {
+        texto: "5. Você costuma abrir a geladeira...",
+        opcoes: [
+          { texto: "Muitas vezes e por bastante tempo", pontos: 0 },
+          { texto: "Às vezes, por pouco tempo", pontos: 1 },
+          { texto: "O mínimo possível e rapidamente", pontos: 2 }
+        ]
+      }
+    ];
+
+    const quizDiv = document.getElementById("quiz");
+
+    perguntas.forEach((pergunta, index) => {
+      const div = document.createElement("div");
+
+      const titulo = document.createElement("div");
+      titulo.classList.add("question");
+      titulo.textContent = pergunta.texto;
+      div.appendChild(titulo);
+
+      const opcoesDiv = document.createElement("div");
+      opcoesDiv.classList.add("options");
+
+      pergunta.opcoes.forEach((opcao, i) => {
+        const label = document.createElement("label");
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `pergunta${index}`;
+        radio.value = opcao.pontos;
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(" " + opcao.texto));
+        opcoesDiv.appendChild(label);
+      });
+
+      div.appendChild(opcoesDiv);
+      quizDiv.appendChild(div);
+    });
+
+    function verResultado() {
+      let pontuacao = 0;
+      let respondidas = 0;
+
+      perguntas.forEach((_, index) => {
+        const selecionado = document.querySelector(`input[name="pergunta${index}"]:checked`);
+        if (selecionado) {
+          pontuacao += Number(selecionado.value);
+          respondidas++;
+        }
+      });
+
+      const resultadoDiv = document.getElementById("resultado");
+
+      if (respondidas < perguntas.length) {
+        resultadoDiv.textContent = "⚠️ Responda todas as perguntas antes de ver o resultado!";
+        resultadoDiv.style.color = "#d9534f";
+        return;
+      }
+
+      let mensagem = "";
+      if (pontuacao <= 4) {
+        mensagem = "⚡ Seu consumo de energia não é muito consciente. Pequenas mudanças podem fazer uma grande diferença!";
+      } else if (pontuacao <= 7) {
+        mensagem = "💡 Seu consumo está razoável, mas ainda dá para melhorar alguns hábitos!";
+      } else {
+        mensagem = "🌱 Parabéns! Você tem um consumo de energia bastante consciente!";
+      }
+
+      resultadoDiv.textContent = mensagem;
+      resultadoDiv.style.color = "#333";
+    }
+  </script>
+</body>
+</html>
